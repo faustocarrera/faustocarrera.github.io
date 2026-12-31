@@ -1,9 +1,48 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Fausto Carrera :: Pysmoke</title>
+	<meta name="description" content="Pysmoke runs smoke tests against a REST API using Python and config files.">
+	<link rel="stylesheet" href="/style.css">
 </head>
-<body>	
+<body>
+	<header>
+		<h1>Pysmoke</h1>
+		<p>A command line tool that runs smoke tests against a REST API, using Python and config files.</p>
+		<nav aria-label="Project links">
+			<a href="https://github.com/faustocarrera/pysmoke">Source and full documentation</a>
+			<a href="/">All projects</a>
+		</nav>
+	</header>
+	<main>
+		<h2>Status</h2>
+		<p>Archived. The code is still available, but it is no longer maintained.</p>
+
+		<h2>Example test</h2>
+		<p>Save this in the <code>tests/</code> folder as a <code>.test</code> file. It checks the HTTP status, that a header exists, and the values in the JSON response.</p>
+<pre><code>{
+  "login": {
+    "url": "/auth/login",
+    "method": "POST",
+    "authorization": "",
+    "payload": {"username": "%username%", "password": "%password%"},
+    "tests": {
+      "http_status": 200,
+      "headers.Location": "true",
+      "result.version": "true",
+      "result.license": "GNU"
+    }
+  }
+}</code></pre>
+
+		<h2>Run it</h2>
+		<p>Set your API URL in <code>config/app.json</code>, then run:</p>
+<pre><code>python pysmoke.py                          # all tests
+python pysmoke.py --filter get.test        # one group
+python pysmoke.py --filter get.test:list   # one test
+python pysmoke.py --verbose</code></pre>
+	</main>
 </body>
 </html>
